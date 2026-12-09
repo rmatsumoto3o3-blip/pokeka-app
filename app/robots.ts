@@ -31,7 +31,8 @@ export default function robots(): MetadataRoute.Robots {
                 userAgent: '*',
                 allow: '/',
                 // 管理・認証ページはインデックス不要（インデックス汚染・重複回避）
-                disallow: ['/admin/', '/dashboard', '/auth', '/auth/'],
+                // /trap はハニーポット。お行儀のいいボットは踏まない目印にする。
+                disallow: ['/admin/', '/dashboard', '/auth', '/auth/', '/trap'],
             },
             // AI学習・データ収集ボットは全面拒否（検索ボットは上の '*' で許可を維持）
             {

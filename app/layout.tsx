@@ -111,6 +111,13 @@ export default function RootLayout({
         </Script>
         <NoticeBanner />
         <Heartbeat />
+        {/* ハニーポット: 人間には見えない罠リンク。robots.txtで/trapはDisallow済みなので
+            お行儀のいいボットは踏まない。生HTMLのhrefを根こそぎ辿るスクレイパーだけが踏み、
+            /trap 側でVercelログに記録される(ブロック候補の炙り出し)。next/linkではなく素の
+            <a>なのでプリフェッチもされない。 */}
+        <a href="/trap" aria-hidden="true" tabIndex={-1} rel="nofollow" style={{ display: 'none' }}>
+          デッキデータ一覧
+        </a>
         {children}
       </body>
     </html>
