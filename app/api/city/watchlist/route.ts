@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { createClient } from '@/utils/supabase/server'
 import { loadWatchlistDB, saveWatchlistDB } from '@/lib/cityStore'
 
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     try { body = await req.json() } catch { return NextResponse.json({ error: 'bad json' }, { status: 400 }) }
     try {
         await saveWatchlistDB(Array.isArray(body.cards) ? body.cards : [])
-        revalidatePath('/city')
+        revalidatePath('/city'); revalidateTag('city-watchlist', { expire: 0 })
         return NextResponse.json({ ok: true, count: (body.cards || []).length })
     } catch (e) {
         return NextResponse.json({ error: 'save failed', detail: String(e) }, { status: 500 })
