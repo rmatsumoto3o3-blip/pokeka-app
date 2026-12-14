@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { getFirebaseDb } from '@/lib/firebase/admin'
 import { buildCityEnvDecks, type EnvDeckLike } from '@/lib/cityStore'
 
@@ -21,7 +22,19 @@ async function loadBaseEnvDecks(): Promise<EnvDeck[]> {
 }
 
 // 既存 ＋ シティリーグ（Supabase由来・キャッシュ）を合体して返す。全セクション共通の入口。
+// unstable_cache で1時間キャッシュ。これが無いと /env/[code] など動的ルートの
+// 毎レンダリングで Firestore の全件doc（environmentDecks/pokemon）を引き直し、
+// Fast Origin Transfer と Fluid CPU を押し上げる。更新は月別シート→GAS→Firestore
+// 経由で低頻度のため1hで十分。即時反映が要るときは revalidateTag('env-decks')。
+const loadMergedPokemonEnvDecksCached = unstable_cache(
+    async (): Promise<EnvDeck[]> => {
+        const [base, city] = await Promise.all([loadBaseEnvDecks(), buildCityEnvDecks().catch(() => [] as EnvDeckLike[])])
+        return [...base, ...city]
+    },
+    ['pokemon-env-decks-merged-v1'],
+    { revalidate: 3600, tags: ['env-decks'] }
+)
+
 export async function loadMergedPokemonEnvDecks(): Promise<EnvDeck[]> {
-    const [base, city] = await Promise.all([loadBaseEnvDecks(), buildCityEnvDecks().catch(() => [] as EnvDeckLike[])])
-    return [...base, ...city]
+    return loadMergedPokemonEnvDecksCached()
 }

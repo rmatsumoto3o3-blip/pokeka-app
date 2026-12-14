@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import PublicHeader from '@/components/PublicHeader'
@@ -12,9 +13,11 @@ export const dynamicParams = true
 
 type EnvDeck = { deckCode: string; archetype: string; eventName: string; eventDate: string; rank: string }
 
-async function getAllDecks(): Promise<EnvDeck[]> {
+// React cache() で1リクエスト内の重複呼び出しを排除。
+// generateMetadata と本体の2箇所から呼ばれても、1レンダリングあたり1回に集約する。
+const getAllDecks = cache(async (): Promise<EnvDeck[]> => {
     return (await loadMergedPokemonEnvDecks()) as EnvDeck[]
-}
+})
 
 async function getMeta(code: string): Promise<EnvDeck | null> {
     const decks = await getAllDecks()
