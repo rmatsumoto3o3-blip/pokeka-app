@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PublicHeader from '@/components/PublicHeader'
 import CityAdminProvider from '@/components/city/CityAdminContext'
 import CityClient from '@/components/city/CityClient'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import { loadCityStatic, buildCityView } from '@/lib/cityView'
 
 // 公開ページは静的ISR（searchParams不使用＝本当に静的）。既定（最新月・最新日）をSSRし、
@@ -103,6 +104,11 @@ export default async function CityPage() {
                     </a>
                 </div>
 
+                {/* 広告（リーダーボード） */}
+                <div className="mb-5">
+                    <AdPlaceholder slot="5651129539" format="leaderboard" className="mx-auto" />
+                </div>
+
                 {/* 管理者ログイン時のみ各デッキを区分（公開側には一切出さない） */}
                 <CityAdminProvider existing={s.existing} auto={s.autoOptions} initialOverrides={s.overrides}>
                     <CityClient initial={view} s={s} />
@@ -121,6 +127,11 @@ export default async function CityPage() {
                             各デッキのレシピは「公式 ↗」から公式デッキコードで確認できます。使用率・採用率は入賞デッキ（重複デッキコードは1回）で集計しています。
                         </p>
                     </section>
+
+                    {/* 広告（記事下・レスポンシブ） */}
+                    <div className="mt-8">
+                        <AdPlaceholder slot="2515406718" format="auto" />
+                    </div>
                 </CityAdminProvider>
             </div>
         </div>
