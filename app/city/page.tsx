@@ -102,6 +102,11 @@ export default async function CityPage() {
                         <span>🗾 都道府県別デッキ分布</span>
                         <span className="text-[11px] font-bold opacity-80">を見る（全期間・月・地方で絞り込み）→</span>
                     </a>
+                    <a href="/city/trend"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-black border bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50 transition">
+                        <span>📈 環境メタ推移</span>
+                        <span className="text-[11px] font-bold opacity-80">を見る（月別の使用率グラフ）→</span>
+                    </a>
                 </div>
 
                 {/* 広告（リーダーボード） */}
