@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import { buildPrefectureView } from '@/lib/cityView'
 import PrefecturesClient from '@/components/city/PrefecturesClient'
 
@@ -34,7 +35,17 @@ export default async function PrefDistPage() {
                     </p>
                 </div>
 
+                {/* 広告（リーダーボード） */}
+                <div className="mb-5">
+                    <AdPlaceholder slot="5651129539" format="leaderboard" className="mx-auto" />
+                </div>
+
                 <PrefecturesClient initial={view} />
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="mt-8">
+                    <AdPlaceholder slot="2515406718" format="auto" />
+                </div>
 
                 <p className="mt-8 text-[11px] text-gray-400">
                     ※アーキタイプ分類はシティリーグ結果と同じ基準（入賞デッキの代表カード）。重複デッキコードは1回として集計しています。

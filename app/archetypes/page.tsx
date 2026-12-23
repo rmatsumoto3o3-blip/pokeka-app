@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { unstable_cache } from 'next/cache'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import { loadMergedPokemonEnvDecks } from '@/lib/pokemonEnvDecks'
 
 // 採用率・使用率ランキング一覧。環境デッキ(environmentDecks)由来・Supabase不使用。
@@ -115,6 +116,11 @@ export default async function ArchetypesHubPage() {
                 <p className="mt-4 text-xs text-gray-400">
                     ※使用率は直近の大会入賞デッキに占める各アーキタイプの割合です。データは毎日更新されます。
                 </p>
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="mt-8">
+                    <AdPlaceholder slot="2515406718" format="auto" />
+                </div>
             </main>
         </div>
     )

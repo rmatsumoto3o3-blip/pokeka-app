@@ -6,6 +6,7 @@ import SimulatorManager from '@/components/SimulatorManager'
 import type { CardData } from '@/lib/deckParser'
 import { enrichCardsWithImages } from '@/lib/tcgdex'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 // enrichCardsWithImages is synchronous — URLs are constructed directly from set mapping
 
 export default function GlobalSimulatorPage() {
@@ -276,6 +277,11 @@ export default function GlobalSimulatorPage() {
                             </div>
                         </div>
                     </div>
+                </div>
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="max-w-5xl mx-auto px-4 mt-8">
+                    <AdPlaceholder slot="2515406718" format="auto" />
                 </div>
             </div>
         </div>
