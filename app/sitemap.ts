@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/city',             priority: 0.9,  freq: 'daily'  },
         { path: '/city/archetypes',  priority: 0.8,  freq: 'daily'  },
         { path: '/city/trend',       priority: 0.8,  freq: 'daily'  },
+        { path: '/deck-edit',        priority: 0.85, freq: 'weekly' },
         { path: '/city/prefectures', priority: 0.75, freq: 'daily'  },
         { path: '/articles',         priority: 0.85, freq: 'daily'  },
         { path: '/overseas',         priority: 0.7,  freq: 'daily'  },

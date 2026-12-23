@@ -5,6 +5,8 @@ const TOOLS = [
     { href: '/practice', emoji: '🎴', title: 'ポケカ 一人回し練習', desc: 'デッキを実戦形式で回して事故率・展開をチェック' },
     { href: '/simulator', emoji: '🔢', title: '初手確率シミュレーター', desc: '初手・サイド落ち確率を10万回シミュレーション' },
     { href: '/prize-check', emoji: '🎯', title: 'サイド落ち確率計算機', desc: 'デッキコードから各カードのサイド落ち確率を厳密計算' },
+    { href: '/deck-edit', emoji: '🛠️', title: 'デッキ編集ツール', desc: 'コードを読み込み枚数調整・確率チェック・保存' },
+    { href: '/city/trend', emoji: '📈', title: '環境メタ推移グラフ', desc: 'シティリーグ使用率の月別推移を可視化' },
     { href: '/decks', emoji: '🏆', title: '環境・優勝デッキ一覧', desc: '大会入賞デッキのレシピとデッキコード' },
     { href: '/city/archetypes', emoji: '📊', title: '採用率ランキング', desc: '環境デッキの使用率と採用カードを集計' },
     { href: '/unionarena', emoji: '🃏', title: 'ユニアリ Tier表・環境デッキ', desc: 'ユニオンアリーナの最新Tier表と環境ランキング' },
