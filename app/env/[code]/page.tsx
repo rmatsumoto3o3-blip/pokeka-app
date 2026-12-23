@@ -2,6 +2,7 @@ import { cache } from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import { loadMergedPokemonEnvDecks } from '@/lib/pokemonEnvDecks'
 import { getDeckDataAction } from '@/app/actions'
 
@@ -100,6 +101,11 @@ export default async function EnvDeckDetailPage({ params }: { params: Promise<{ 
                     <a href={`https://www.pokemon-card.com/deck/confirm.html/deckID/${encodeURIComponent(code)}`} target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-sm font-bold text-gray-800 border border-gray-300 rounded-xl py-3 hover:bg-gray-50">公式で開く</a>
                 </div>
 
+                {/* 広告（リーダーボード） */}
+                <div className="mb-5">
+                    <AdPlaceholder slot="5651129539" format="leaderboard" className="mx-auto" />
+                </div>
+
                 {/* アーキタイプの採用率ページへ内部リンク */}
                 {meta?.archetype && (
                     <Link href={`/archetypes/${encodeURIComponent(meta.archetype)}`} className="flex items-center justify-between bg-white border border-gray-200 rounded-xl px-4 py-3 mb-5 hover:border-blue-300 hover:bg-blue-50/40 transition">
@@ -160,6 +166,11 @@ export default async function EnvDeckDetailPage({ params }: { params: Promise<{ 
                         </Link>
                     </section>
                 )}
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="mt-6">
+                    <AdPlaceholder slot="2515406718" format="auto" />
+                </div>
             </main>
         </div>
     )

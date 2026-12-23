@@ -6,7 +6,6 @@ import Script from 'next/script';
 declare global {
     interface Window {
         adsbygoogle: any[];
-        __pokelixPageLevelAdsEnabled?: boolean;
     }
 }
 
@@ -22,27 +21,16 @@ export default function AdSenseScript() {
 
     if (!mounted) return null;
 
+    // 自動広告（アンカー/オーバーレイ等）は AdSense 管理画面側の Auto Ads 設定で制御する。
+    // adsbygoogle.js は読み込み時に自動でページレベル広告を初期化するため、
+    // ここで enable_page_level_ads を push すると二重初期化になり、
+    // 「Only one 'enable_page_level_ads' allowed per page」エラーになる（push はしない）。
     return (
         <Script
             async
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2951381820280282"
             crossOrigin="anonymous"
             strategy="lazyOnload"
-            onReady={() => {
-                // enable_page_level_ads はページにつき1回のみ呼び出し可能
-                if (window.__pokelixPageLevelAdsEnabled) return;
-                window.__pokelixPageLevelAdsEnabled = true;
-                try {
-                    // 画面下部固定のアンカー広告のみ有効化（全画面のvignette広告は出さない）
-                    (window.adsbygoogle = window.adsbygoogle || []).push({
-                        google_ad_client: 'ca-pub-2951381820280282',
-                        enable_page_level_ads: true,
-                        overlays: { bottom: true },
-                    });
-                } catch (e) {
-                    console.error('AdSense anchor ad error:', e);
-                }
-            }}
         />
     );
 }
