@@ -120,6 +120,9 @@ export default function LandingPage({ envDecks = [], usageRanking = [], usageTot
                         {[
                             { href: '/practice', icon: 'cards', label: '一人回し練習' },
                             { href: '/simulator', icon: 'dice', label: '初手確率シミュ' },
+                            { href: '/prize-check', icon: 'calc', label: 'サイド落ち計算' },
+                            { href: '/deck-edit', icon: 'edit', label: 'デッキ編集' },
+                            { href: '/city/trend', icon: 'chart', label: '環境メタ推移' },
                             { href: '/practice/prize-trainer', icon: 'eye', label: 'サイド推論' },
                             { href: '/global-simulator', icon: 'world', label: 'グローバルシミュ' },
                         ].map(t => (
@@ -422,6 +425,9 @@ export default function LandingPage({ envDecks = [], usageRanking = [], usageTot
                             {[
                                 { href: '/practice', icon: 'cards', label: '一人回し練習' },
                                 { href: '/simulator', icon: 'dice', label: '初手確率シミュ' },
+                                { href: '/prize-check', icon: 'calc', label: 'サイド落ち計算' },
+                                { href: '/deck-edit', icon: 'edit', label: 'デッキ編集' },
+                                { href: '/city/trend', icon: 'chart', label: '環境メタ推移' },
                                 { href: '/practice/prize-trainer', icon: 'eye', label: 'サイド推論' },
                                 { href: '/global-simulator', icon: 'world', label: 'グローバルシミュ' },
                                 { href: '/#reference-decks', icon: 'pie', label: '環境デッキ分布' },
