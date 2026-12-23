@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import { loadMergedPokemonEnvDecks } from '@/lib/pokemonEnvDecks'
 import { eventDateSortKey } from '@/lib/eventDate'
 import EnvDeckList from '@/components/EnvDeckList'
@@ -53,8 +55,42 @@ export default async function EnvDecksPage() {
         }))
         .sort((a, b) => b.list.length - a.list.length)
 
+    const ENV_URL = 'https://www.pokelix.jp/env'
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'PokéLix', item: 'https://www.pokelix.jp/' },
+                    { '@type': 'ListItem', position: 2, name: '環境デッキ一覧', item: ENV_URL },
+                ],
+            },
+            {
+                '@type': 'CollectionPage',
+                name: 'ポケカ 環境デッキ一覧（大会優勝・入賞）',
+                description: '最新のポケカ環境デッキを大会優勝・入賞デッキからアーキタイプ別に一覧。デッキコードからそのまま一人回しできます。',
+                url: ENV_URL,
+                inLanguage: 'ja',
+                isPartOf: { '@type': 'WebSite', name: 'PokéLix', url: 'https://www.pokelix.jp/' },
+                ...(groups.length
+                    ? {
+                        mainEntity: {
+                            '@type': 'ItemList',
+                            name: 'ポケカ環境デッキ（アーキタイプ別・デッキ数順）',
+                            itemListElement: groups.slice(0, 10).map((g, i) => ({
+                                '@type': 'ListItem', position: i + 1, name: g.archetype,
+                            })),
+                        },
+                    }
+                    : {}),
+            },
+        ],
+    }
+
     return (
         <div className="min-h-screen bg-[#f5f7fa]">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <PublicHeader game="pokemon" />
 
             <main className="max-w-5xl mx-auto px-4 py-6">
@@ -64,6 +100,21 @@ export default async function EnvDecksPage() {
                         いまのポケカ最新環境デッキを、大会（シティリーグ等）の優勝・入賞デッキから<strong>アーキタイプ別</strong>にまとめています。
                         各デッキはデッキコードから中身（デッキレシピ）を確認でき、<span className="font-bold text-blue-600">ワンタップで一人回し</span>してそのまま試せます。
                     </p>
+                </div>
+
+                {/* 関連ページへの内部リンク */}
+                <div className="mb-5 flex flex-wrap gap-2">
+                    <Link href="/city" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold border bg-white text-blue-700 border-blue-300 hover:bg-blue-50 transition">
+                        🏆 シティリーグ結果・入賞デッキ →
+                    </Link>
+                    <Link href="/city/archetypes" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold border bg-white text-indigo-700 border-indigo-300 hover:bg-indigo-50 transition">
+                        📊 デッキ別 採用カード・採用率 →
+                    </Link>
+                </div>
+
+                {/* 広告（リーダーボード） */}
+                <div className="mb-6">
+                    <AdPlaceholder slot="5651129539" format="leaderboard" className="mx-auto" />
                 </div>
 
                 {decks.length === 0 ? (
@@ -84,6 +135,11 @@ export default async function EnvDecksPage() {
                         ))}
                     </div>
                 )}
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="mt-8">
+                    <AdPlaceholder slot="2515406718" format="auto" />
+                </div>
 
                 <p className="mt-8 text-[11px] text-gray-400">※デッキリストは各デッキコードから表示しています。データは大会結果をもとに随時更新されます。</p>
             </main>

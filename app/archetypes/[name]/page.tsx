@@ -4,6 +4,7 @@ import { unstable_cache } from 'next/cache'
 import Link from 'next/link'
 import PublicHeader from '@/components/PublicHeader'
 import Footer from '@/components/Footer'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import { loadMergedPokemonEnvDecks } from '@/lib/pokemonEnvDecks'
 import { getDeckDataAction } from '@/app/actions'
 import type { CardData } from '@/lib/deckParser'
@@ -241,6 +242,11 @@ export default async function ArchetypePage({ params }: Props) {
                         </p>
                     </div>
 
+                    {/* 広告（リーダーボード） */}
+                    <div className="mb-8">
+                        <AdPlaceholder slot="5651129539" format="leaderboard" className="mx-auto" />
+                    </div>
+
                     {/* 内部リンク：このアーキの入賞デッキ（各デッキ詳細＝一人回しへ） */}
                     {archDecks.length > 0 && (
                         <section className="mb-8 bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6">
@@ -343,6 +349,11 @@ export default async function ArchetypePage({ params }: Props) {
                             </div>
                         </section>
                     ))}
+
+                    {/* 広告（記事下・レスポンシブ） */}
+                    <div className="my-8">
+                        <AdPlaceholder slot="2515406718" format="auto" />
+                    </div>
 
                     {/* FAQ（FAQPage構造化データと対） */}
                     <section className="mt-10 bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6">
