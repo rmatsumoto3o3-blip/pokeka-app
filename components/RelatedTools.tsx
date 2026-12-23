@@ -9,7 +9,6 @@ const TOOLS = [
     { href: '/city/trend', emoji: '📈', title: '環境メタ推移グラフ', desc: 'シティリーグ使用率の月別推移を可視化' },
     { href: '/decks', emoji: '🏆', title: '環境・優勝デッキ一覧', desc: '大会入賞デッキのレシピとデッキコード' },
     { href: '/city/archetypes', emoji: '📊', title: '採用率ランキング', desc: '環境デッキの使用率と採用カードを集計' },
-    { href: '/unionarena', emoji: '🃏', title: 'ユニアリ Tier表・環境デッキ', desc: 'ユニオンアリーナの最新Tier表と環境ランキング' },
 ]
 
 export default function RelatedTools({ exclude, className = '' }: { exclude?: string; className?: string }) {
