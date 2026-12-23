@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import PublicHeader from '@/components/PublicHeader'
 import Footer from '@/components/Footer'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import OverseasLandingPage from '@/components/OverseasLandingPage'
 import { getOverseasArchetypes, getOverseasArchetypeStats, getOverseasResults, getOverseasTournaments } from '@/lib/overseasData'
 
@@ -20,5 +21,5 @@ export default async function OverseasPage() {
         getOverseasTournaments(),
         getOverseasResults(),
     ])
-    return <div className="min-h-screen bg-[#f4f6fa] text-gray-900"><PublicHeader game="overseas" /><OverseasLandingPage archetypes={archetypes} stats={stats} tournaments={tournaments} results={results} /><Footer game="pokemon" /></div>
+    return <div className="min-h-screen bg-[#f4f6fa] text-gray-900"><PublicHeader game="overseas" /><div className="max-w-5xl mx-auto px-4 pt-4"><AdPlaceholder slot="5651129539" format="leaderboard" className="mx-auto" /></div><OverseasLandingPage archetypes={archetypes} stats={stats} tournaments={tournaments} results={results} /><Footer game="pokemon" /></div>
 }

@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -156,6 +157,11 @@ export default function GuidePage() {
                         </div>
 
                     </div>
+                </div>
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="mt-8">
+                    <AdPlaceholder slot="2515406718" format="auto" />
                 </div>
             </main>
 

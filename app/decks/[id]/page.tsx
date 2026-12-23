@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase'
 import { notFound, permanentRedirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import DeckPracticeLauncher from '@/components/DeckPracticeLauncher'
 import { fetchDeckData, cropImageClass } from '@/lib/deckParser'
 import { getDeckDataAction } from '@/app/actions'
@@ -257,6 +258,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                         )}
                     </div>
                 )}
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="mt-8">
+                    <AdPlaceholder slot="2515406718" format="auto" />
+                </div>
             </main>
         </div>
     )

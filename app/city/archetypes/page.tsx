@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 import { loadArchetypeAdoption, loadCityMonths } from '@/lib/cityStore'
 import ArchetypesClient from '@/components/city/ArchetypesClient'
 
@@ -34,7 +35,17 @@ export default async function CityArchetypesPage() {
                     </p>
                 </div>
 
+                {/* 広告（リーダーボード） */}
+                <div className="mb-5">
+                    <AdPlaceholder slot="5651129539" format="leaderboard" className="mx-auto" />
+                </div>
+
                 <ArchetypesClient months={months} initial={data} />
+
+                {/* 広告（記事下・レスポンシブ） */}
+                <div className="mt-8">
+                    <AdPlaceholder slot="2515406718" format="auto" />
+                </div>
 
                 <p className="mt-8 text-[11px] text-gray-400">※採用率はアーキタイプ内のデッキ数を母数に算出。データはシティリーグの入賞デッキをもとに随時更新されます。</p>
             </main>

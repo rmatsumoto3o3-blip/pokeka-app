@@ -8,6 +8,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getPrizeTrainerFeedbackAction } from '@/app/aiActions'
 import PublicHeader from '@/components/PublicHeader'
+import AdPlaceholder from '@/components/AdPlaceholder'
 
 export default function PrizeTrainerPage() {
     const [deckCode, setDeckCode] = useState('')
@@ -529,6 +530,11 @@ export default function PrizeTrainerPage() {
                     </div>
                 )}
             </div>
+            </div>
+
+            {/* 広告（記事下・レスポンシブ） */}
+            <div className="max-w-6xl mx-auto px-4 mt-8">
+                <AdPlaceholder slot="2515406718" format="auto" />
             </div>
 
             <style jsx global>{`
