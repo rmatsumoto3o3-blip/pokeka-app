@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '',                  priority: 1.0,  freq: 'daily'  },
         { path: '/simulator',        priority: 0.95, freq: 'daily'  },
         { path: '/global-simulator', priority: 0.95, freq: 'daily'  },
+        { path: '/prize-check',      priority: 0.85, freq: 'weekly' },
         { path: '/champions',        priority: 0.9,  freq: 'daily'  },
         { path: '/champions/select', priority: 0.75, freq: 'weekly' },
         { path: '/practice',         priority: 0.9,  freq: 'daily'  },
