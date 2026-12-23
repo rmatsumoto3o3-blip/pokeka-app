@@ -14,15 +14,6 @@ async function fbEnvDecks(game: string): Promise<{ deckCode: string; archetype?:
         return Array.isArray(decks) ? decks : []
     } catch { return [] }
 }
-async function fbRecDecks(game: string): Promise<{ deckCode: string }[]> {
-    try {
-        const db = getFirebaseDb()
-        if (!db) return []
-        const snap = await db.collection('recommendedDecks').doc(game).get()
-        const decks = snap.data()?.decks
-        return Array.isArray(decks) ? decks : []
-    } catch { return [] }
-}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Static Routes（priority 高い順）
@@ -44,12 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/city/prefectures', priority: 0.75, freq: 'daily'  },
         { path: '/articles',         priority: 0.85, freq: 'daily'  },
         { path: '/overseas',         priority: 0.7,  freq: 'daily'  },
-        { path: '/unionarena',        priority: 0.8,  freq: 'daily'  },
-        { path: '/unionarena/decks',  priority: 0.75, freq: 'daily'  },
-        { path: '/unionarena/titles', priority: 0.7,  freq: 'weekly' },
-        { path: '/gundam',            priority: 0.8,  freq: 'daily'  },
-        { path: '/gundam/decks',      priority: 0.75, freq: 'daily'  },
-        { path: '/gundam/titles',     priority: 0.7,  freq: 'weekly' },
+        { path: '/tools',            priority: 0.85, freq: 'weekly' },
         { path: '/guide',            priority: 0.8,  freq: 'weekly' },
         { path: '/kids',             priority: 0.5,  freq: 'weekly' },
         { path: '/about',            priority: 0.6,  freq: 'weekly' },
@@ -79,14 +65,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }))
     } catch { /* Supabase制限中はスキップ */ }
 
-    // Firebase（現行データ）: 環境デッキ詳細・採用率・ユニアリ/ガンダム詳細・タイトル別
-    const [pkEnv, uaEnv, gdEnv, uaRec, gdRec] = await Promise.all([
-        fbEnvDecks('pokemon'),
-        fbEnvDecks('unionarena'),
-        fbEnvDecks('gundam'),
-        fbRecDecks('unionarena'),
-        fbRecDecks('gundam'),
-    ])
+    // Firebase（現行データ）: 環境デッキ詳細・採用率
+    const pkEnv = await fbEnvDecks('pokemon')
 
     const dyn = (prefix: string, code: string, priority: number, freq: 'daily' | 'weekly'): MetadataRoute.Sitemap[number] => ({
         url: `${baseUrl}${prefix}/${encodeURIComponent(code)}`,
@@ -101,20 +81,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const archNames = Array.from(new Set(pkEnv.map(d => (d.archetype || '').trim()).filter(Boolean)))
     const archetypeRoutes = archNames.map(name => dyn('/archetypes', name, 0.8, 'daily'))
 
-    const uaDeckRoutes = uaEnv.filter(d => d.deckCode).map(d => dyn('/unionarena/decks', d.deckCode, 0.6, 'weekly'))
-    const gdDeckRoutes = gdEnv.filter(d => d.deckCode).map(d => dyn('/gundam/decks', d.deckCode, 0.6, 'weekly'))
-    const uaTitleRoutes = uaRec.filter(d => d.deckCode).map(d => dyn('/unionarena/titles', d.deckCode, 0.6, 'weekly'))
-    const gdTitleRoutes = gdRec.filter(d => d.deckCode).map(d => dyn('/gundam/titles', d.deckCode, 0.6, 'weekly'))
-
     const all = [
         ...routes,
         ...articleRoutes,
         ...envDeckRoutes,
         ...archetypeRoutes,
-        ...uaDeckRoutes,
-        ...gdDeckRoutes,
-        ...uaTitleRoutes,
-        ...gdTitleRoutes,
     ]
 
     // URL重複を排除

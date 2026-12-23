@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: '5mb' },
   },
+  // ユニアリ・ガンダムは撤去。旧URLは404にせずTOPへ恒久(301)リダイレクトし、被リンク評価を温存する。
+  async redirects() {
+    return [
+      { source: '/unionarena', destination: '/', permanent: true },
+      { source: '/unionarena/:path*', destination: '/', permanent: true },
+      { source: '/gundam', destination: '/', permanent: true },
+      { source: '/gundam/:path*', destination: '/', permanent: true },
+    ]
+  },
   images: {
     // Image Optimizationの変換回数(無料枠5K)超過＋Fluid CPU浪費対策。
     // 変換を無効化＝変換回数0・最適化CPU削減。リモート画像はVercelを経由せず直配信になり転送も減る。
