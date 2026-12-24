@@ -130,6 +130,19 @@ const getArchetypeDecksCached = unstable_cache(
     { revalidate: 86400 },
 )
 
+// 既知アーキタイプをビルド時に静的生成（重い全件集計はビルドで1回だけ共有される）。
+// これにより本番の実ルートはCDN配信＝サーバー関数ゼロになり、
+// デプロイ直後のキャッシュ冷え時に多数リクエストが同時に重い集計を走らせてOOM/タイムアウトする問題を防ぐ。
+// Firebase未設定のローカルビルドでは空配列になりオンデマンド描画にフォールバックする（本番のみ全件プリレンダ）。
+export async function generateStaticParams(): Promise<{ name: string }[]> {
+    try {
+        const archDecksMap = await getArchetypeDecksCached()
+        return Object.keys(archDecksMap)
+            .filter((n) => n.trim())
+            .map((name) => ({ name: encodeURIComponent(name) }))
+    } catch { return [] }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { name } = await params
     const decoded = safeDecodeName(name)
@@ -148,16 +161,18 @@ export default async function ArchetypePage({ params }: Props) {
     const { name } = await params
     const decoded = safeDecodeName(name)
 
+    // まず軽量なアーキタイプ一覧（デッキのメタ情報のみ・カード取得なし）で存在チェック。
+    // 無効な名前（ボットの総当たり等）は、重い全件カード集計を走らせる前にここで404にする。
+    const archDecksMap = await getArchetypeDecksCached()
+    if (!archDecksMap[decoded]) notFound()
+    const archDecks = (archDecksMap[decoded] || []).slice(0, 12)
+
     const all = await getCurrentAdoptionCached()
     const data = all[decoded]
     if (!data || data.cards.length === 0) notFound()
 
     const list = data.cards
     const totalDecks = data.totalDecks
-
-    // 内部リンク用：このアーキの入賞デッキ一覧（最大12件）
-    const archDecksMap = await getArchetypeDecksCached()
-    const archDecks = (archDecksMap[decoded] || []).slice(0, 12)
 
     // データ由来の説明本文（アーキタイプ固有のユニークテキスト＝SEO本文）
     const pct = (c: AggCard) => Math.round((c.adoption_count / c.total_decks) * 100)
